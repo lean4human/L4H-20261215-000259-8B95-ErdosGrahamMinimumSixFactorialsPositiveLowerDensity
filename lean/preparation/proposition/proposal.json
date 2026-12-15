@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$1\\le a_1<\\cdots<a_j=m$",
+      "id": "positive-distinct-largest",
+      "lean_fragment": "∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $j\\ge 2$",
+      "id": "allowed-length",
+      "lean_fragment": "2 ≤ j ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "an integer $y\\ge 0$ such that $\\prod_{i=1}^{j}a_i!=y^2$",
+      "id": "square-product",
+      "lean_fragment": "∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $k\\ge 2$, write $D_k$ for the set of endpoints that admit a $k$-factor representation and admit none with $2\\le j<k$.",
+      "id": "exact-minimum",
+      "lean_fragment": "let isMinimum (k m : ℕ) : Prop :=\n    1 < m ∧ hasRep m k ∧\n      ∀ j : ℕ, 2 ≤ j → j < k → ¬ hasRep m j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $D_k(n)=\\lvert D_k\\cap\\{1,\\ldots,n\\}\\rvert$, with $n$ a positive integer.",
+      "id": "prefix-count",
+      "lean_fragment": "let prefixCount (k n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).filter (isMinimum k)).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a real number $\\varepsilon>0$ and a positive integer $N$ such that $D_6(n)>\\varepsilon n$ for every integer $n\\ge N$?",
+      "id": "strict-eventual-bound",
+      "lean_fragment": "exact ∃ ε : ℝ, 0 < ε ∧ ∃ N : ℕ, 1 ≤ N ∧\n    ∀ n : ℕ, N ≤ n → ε * (n : ℝ) < (prefixCount 6 n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-504b7d1b9ab470173a6bc731af7fa2d936820acd",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition fixes the endpoint, exact minimum length, closed prefix and uniform linear lower bound, so a proof or disproof settles the stated conjecture.",
+      "credit": "Paul Erdős and Ronald L. Graham posed the conjecture in 1976. Jonathan S. Hartley and Matthew A. Olson and, independently, Fedir Yudin give later positive answers. Rafik Zeraoulia gives the intermediate omega bound at the n/log n scale.",
+      "motivation": "The question asks whether a fixed positive fraction of the positive integers up to every sufficiently large cutoff are endpoints whose shortest square product requires six distinct factorials.",
+      "statement": "Do there exist a real number $\\varepsilon>0$ and a positive integer $N$ such that $D_6(n)>\\varepsilon n$ for every integer $n\\ge N$?",
+      "title": "Erdős and Graham’s conjecture on the positive lower density of endpoints requiring six factorials"
+    },
+    "zh": {
+      "contribution": "冻结命题明确了最大端点、最少项数、闭区间计数以及统一的最终线性下界，使证明或否证能够回答这项猜想。",
+      "credit": "埃尔德什和格雷厄姆于 1976 年提出猜想。哈特利与奥尔森及独立完成证明的尤金给出肯定解答。泽拉乌利亚给出在 n/log n 尺度上的中间下界。",
+      "motivation": "原刊问是否存在一个固定正比例，使每个充分大的正整数前缀里至少有这个比例的端点恰需六个互异阶乘才能得到平方。",
+      "statement": "是否存在实数 $\\varepsilon>0$ 和正整数 $N$，使每个整数 $n\\ge N$ 都满足 $D_6(n)>\\varepsilon n$？",
+      "title": "埃尔德什和格雷厄姆关于恰需六个阶乘的端点有正下密度的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-000259-8B95-ErdosGrahamMinimumSixFactorialsPositiveLowerDensity",
+  "review_scope": {
+    "boundary_cases": "0 不可作阶乘指标，1 可作指标且不属于 D₆。截点右端计入。m = 527 可达且所有 m < 527 均不在 D₆。",
+    "correspondence": {
+      "conclusion": "存在 ε > 0 与 N ≥ 1，使所有 n ≥ N 都有 εn < D₆(n)。分母 n 是整个正整数前缀的大小。",
+      "correspondence": "从有序见证取像得到原刊集合，从有限集合按升序得到 Fin j 见证。D₁ = {1} 对 D₆ 无影响，前缀及不等式方向逐字义对齐。",
+      "definitions": "原刊第 338、341–342 页定义阶乘子集乘积、F_k、D_k 及 S(n)。冻结稿第 5、13、31、35 行和 Target.lean 第 6–19 行逐项对照。",
+      "hypotheses": "阶乘自变量为正且互异，末项为最大端点。平方根可取非负整数。F₆ ∖ F₅ 要求六项表示存在并排除每个较短长度。",
+      "reviewer": "site-review-7klgfdL6Zn-PwH6c-lFPzzDl1bJ85yqhYiPUH0h2Z_Y",
+      "scope": "评审 ErGr76 第 354 页首猜想。第 353 页 Fact 14 和固定余因子定理用于核对范围及历史归功。",
+      "source_statement": "ErGr76 印刷页 354 页首原句为 “We are reasonably certain that”，下接 D₆(n) > cn。第 338 页约定 c 为正的常数。Erdős Problems #374 的线性下界例问作同一确认。"
+    },
+    "dependencies": "原刊 ErGr76、固定 Erdős Problems #374 索引、本次冻结稿和 Lean 目标、同版管理投影与 KaTeX 0.19.1。后续证明按提交或版本直接核阅。",
+    "domains": "阶乘指标、因子数、最大端点、截点、平方根均为自然数，指标至少为 1，最少项长度至少为 2。计数与截点在最终不等式中转为实数。",
+    "nonvacuity": "按素数指数奇偶核验了 527 的六项见证和所有二至五项的排除。最终命题要求对任意充分大截点成立，后来两项书面引文覆盖完整的正向命题。",
+    "preparer": "site-publication-504b7d1b9ab470173a6bc731af7fa2d936820acd",
+    "reviewer": "site-review-7klgfdL6Zn-PwH6c-lFPzzDl1bJ85yqhYiPUH0h2Z_Y",
+    "source_sha256": "bdc928228bd023704fc0b71b0b894b791170f0a1d09dfe6bb42c7c3bdc520d09",
+    "target_digest": "a2aaeff3aa61f9b8650b2021f5b9736b84476ec4de8fc92bfe013eba80a2607e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "On products of factorials, p. 341, Products which are squares, and p. 354, opening conjecture following the Six factors subsection and Fact 14 on p. 353.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham gave the six-factor construction, the fixed-cofactor theorem, and the least member. Rafik Zeraoulia strengthened the fixed-cofactor lower bound. Jonathan S. Hartley and Matthew A. Olson, and independently Fedir Yudin, give proofs of positive lower density.",
+    "revision": "504b7d1b9ab470173a6bc731af7fa2d936820acd",
+    "sha256": "bdc928228bd023704fc0b71b0b894b791170f0a1d09dfe6bb42c7c3bdc520d09"
+  },
+  "source_digest": "bdc928228bd023704fc0b71b0b894b791170f0a1d09dfe6bb42c7c3bdc520d09",
+  "sources": {
+    "README.md": {
+      "sha256": "bdc928228bd023704fc0b71b0b894b791170f0a1d09dfe6bb42c7c3bdc520d09"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nby\n  classical\n  let hasRep (m j : ℕ) : Prop :=\n    2 ≤ j ∧\n      ∃ a : Fin j → ℕ,\n        StrictMono a ∧\n        (∀ i : Fin j, 1 ≤ a i) ∧\n        (∀ i : Fin j, i.val + 1 = j → a i = m) ∧\n        (∃ y : ℕ, (Finset.univ.prod (fun i : Fin j => (a i).factorial)) = y ^ 2)\n  let isMinimum (k m : ℕ) : Prop :=\n    1 < m ∧ hasRep m k ∧\n      ∀ j : ℕ, 2 ≤ j → j < k → ¬ hasRep m j\n  let prefixCount (k n : ℕ) : ℕ :=\n    ((Finset.Icc 1 n).filter (isMinimum k)).card\n  exact ∃ ε : ℝ, 0 < ε ∧ ∃ N : ℕ, 1 ≤ N ∧\n    ∀ n : ℕ, N ≤ n → ε * (n : ℝ) < (prefixCount 6 n : ℝ)\n\n)\n",
+    "state": "preparing",
+    "target_digest": "a2aaeff3aa61f9b8650b2021f5b9736b84476ec4de8fc92bfe013eba80a2607e"
+  },
+  "target_id": "proposition"
+}

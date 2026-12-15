@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "允许 a₁ = 1，禁止重复指标。j ≥ 2 确保最后一个指标存在，端点等式有实际约束。",
+      "clause": "positive-distinct-largest",
+      "conclusion": "升序函数的像给出原刊的集合 A，像集的基数恰好是 j，且最大指标是 m。由这样的 A 也能恢复见证函数。",
+      "definitions": "原刊第 338 页定义 [1,n] 及 m(A)，第 341 页要求 A 是该区间的子集且最大元素为端点。把子集升序排列得到指标函数。",
+      "dependencies": "最大项条件依赖 Fin j 上的自然顺序和长度至少 2。乘积按指标归属与下一条的平方等式合用。",
+      "hypotheses": "区间左端是 1，排除 0!。子集的元素无重复，Lean 以 StrictMono 保证严格升序及互异。",
+      "nonvacuity": "例如端点 4 的指标 3 和 4 正且互异，最大项为 4!，乘积 3!·4! = 12²。",
+      "quantifiers": "存在定义于 Fin j 的整个指标函数。正性逐个指标断言，端点等式对唯一满足 i.val + 1 = j 的指标生效。",
+      "scope_and_credit": "此处对应 Erdős 与 Graham 第 338、341 页的阶乘自变量约定。对计数时另行出现的截点 n 使用不同变量。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原刊的一个阶乘只在端点 1 成平方。空集没有指定的最大端点，也不会产生计数成员。",
+      "clause": "allowed-length",
+      "conclusion": "采用 j ≥ 2 后，在目标使用的 k = 6 层，原刊与冻结目标的端点集合相同。m > 1 时两者都排除更短表示。",
+      "definitions": "j 是一次表示的精确项数。原刊 F_k 允许至多 k 项，故对应于对允许的精确项数取存在量词。",
+      "dependencies": "使用第 342 页关于 D₁ 的说明，以及第 341 页对最大端点和集合的定义。这一步没有使用任何渐近估计。",
+      "hypotheses": "最多只需处理原刊允许的单项例外。第 342 页明确给出 D₁ = {1}，而端点 1 不容纳两个不同正指标。",
+      "nonvacuity": "二项表示确有实例，例如 3!·4! = 12²。六项长度也有实际实例，527 的六个指标为 16、17、30、31、526、527。",
+      "quantifiers": "每次 hasRep 以固定端点 m 和固定自然数 j 取值，长度条件与存在指标函数共同成立。",
+      "scope_and_credit": "原刊与索引的长度约定在 k = 6 的精确最少项层对齐。原刊单项层的说明归 Erdős 与 Graham。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "所有阶乘都为正，所以 y = 0 无法使等式成立。根的符号与平方相等的判断无关。",
+      "clause": "square-product",
+      "conclusion": "有限阶乘乘积等于 y² 的条件在整数平方与自然数平方的表述下等价，乘积的因子数保持 j。",
+      "definitions": "Lean 的 Finset.univ.prod 各取一次 j 个有序指标的阶乘，对应原刊第 338 页 m(A) 的集合乘积。",
+      "dependencies": "对应依赖阶乘正性、平方对符号不变和有限乘积在排序下不变。第 341 页的 y² 与此一致。",
+      "hypotheses": "阶乘指标正，且均为自然数。原刊可取整数平方根，把根替换为绝对值就得到 Lean 所需的自然数。",
+      "nonvacuity": "527 的六项乘积按三对相邻阶乘拆开，剩余乘子 527·31·17 等于 527²，确有自然数平方根。",
+      "quantifiers": "每组指标只需存在一个自然数平方根 y。这个存在量词嵌在表示内，随端点与指标变动。",
+      "scope_and_credit": "平方条件和相邻因子配对来自原刊第 338、341 页。核对采用自然数与整数的平方等价。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "原刊中的素数端点无表示。527 以下的小素因子端点由 Fact 7 处理，小平方由 Fact 2 处理。",
+      "clause": "exact-minimum",
+      "conclusion": "在 k = 6 时，集合差保证六项确可达到且二、三、四、五项均不可达到。冻结文本与 Lean 逐项捕捉此条件。",
+      "definitions": "原刊的 F_k 是至多 k 项的端点集。D₆ = F₆ ∖ F₅，等价于最少项数恰好为六。",
+      "dependencies": "用到第 341 页定义、341–342 页的长度约定及第 353 页 Fact 14 的实例。最小元事实独立于所评渐近目标。",
+      "hypotheses": "m > 1 是冗余的显式条件，因为长度至少 2 的严格递增正整数列，其末项至少为 2。",
+      "nonvacuity": "独立穷举排除了 527 的二至五项表示，并确认它有六项表示，说明精确的最少项数定义确有实例。",
+      "quantifiers": "对每个端点 m 先有一个 k 项表示，再对所有满足 2 ≤ j < k 的自然数 j 排除相应表示。",
+      "scope_and_credit": "第 353 页 Fact 14 的 527 归 Erdős 与 Graham。目标准入只评第 354 页的线性下界猜想。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = n 计入，m = 0 排除，m = 1 不满足最少六项。527 首次计入是在 n = 527。",
+      "clause": "prefix-count",
+      "conclusion": "每个达标端点只计一次，即使有多个六项表示。以全部 n 个正整数为基准时密度比为 D₆(n)/n。",
+      "definitions": "原刊第 342 页在 Theorem 2 前约定 S(n) 数不超过 n 的成员。第 338 页说明 [1,n] 是从 1 到 n。",
+      "dependencies": "用到第 342 页的前缀计数约定和第 341 页对 D_k 的定义。固定 Lean 引文也在同一闭区间筛选。",
+      "hypotheses": "筛选用 isMinimum 6；Icc 的左右端点分别是 1 和 n。外层的 1 ≤ N 与 N ≤ n 使所有相关 n 为正。",
+      "nonvacuity": "由独立核查，D₆(526) = 0 且 D₆(527) = 1。这两个截点同时检验区间右端和精确成员判断。",
+      "quantifiers": "给定自然数截点 n，对闭区间内每个候选端点 m 做成员判断，再取所得有限集合的基数。",
+      "scope_and_credit": "此处落实 Erdős 与 Graham 的全体正整数前缀计数。固定余因子所用的素数分母另见 Theorem 3。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "截点 N 包含在量化内。否证须对每个正 ε 和每个正截点找到一个 n ≥ N 满足 D₆(n) ≤ εn。",
+      "clause": "strict-eventual-bound",
+      "conclusion": "命题等价于 liminf D₆(n)/n > 0。对有正系数的最终非严格线性下界，将系数减半即可得到冻结稿的严格形式。",
+      "definitions": "原刊第 354 页首写 D₆(n) > cn，第 338 页声明 c 为正的常数。索引将同一子问写作 D₆(n) ≫ n。",
+      "dependencies": "依赖精确六项定义及 [1,n] 计数。原刊固定余因子仅在素数 p 中取相对密度，Zenodo 的估计采用 n/log n 尺度。",
+      "hypotheses": "截点 n 至少为 1，因而可以除以 n。冻结目标把自然数计数及截点转入实数后比较。",
+      "nonvacuity": "527 的首次出现只给出有限成员。全称尾界需要例如 Hartley–Olson 正比例子族或 Yudin 的每个充分大半区间计数。",
+      "quantifiers": "先取固定实数 ε > 0，再取正整数 N。对每个整数 n ≥ N 都要成立，两个见证都先于 n。",
+      "scope_and_credit": "猜想归 Erdős 与 Graham。已存 Hartley–Olson 和 Yudin 引文给正向完整答案，Lean 声明以固定提交核对。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d9a8fed002714e16acaada62809cdc34496252ab6c9492e89969184f8093fc82",
+  "repository": "lean4human/L4H-20261215-000259-8B95-ErdosGrahamMinimumSixFactorialsPositiveLowerDensity",
+  "reviewer_operation": "site-review-7klgfdL6Zn-PwH6c-lFPzzDl1bJ85yqhYiPUH0h2Z_Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "第 354 页页首给出独立的 D₆(n)>cn 猜想，第 338 页固定 c>0，第 341–342 页及第 353 页确定成员和计数。冻结命题与之双向对应。证明给统一的正系数和阈值。否证给每个正系数在任意靠后的前缀失效，完整回答真假问。原刊 Fact 14 的最小值和 Theorem 3 的固定余因子结果各有独立范围。",
+  "source_digest": "bdc928228bd023704fc0b71b0b894b791170f0a1d09dfe6bb42c7c3bdc520d09",
+  "target_id": "proposition"
+}
