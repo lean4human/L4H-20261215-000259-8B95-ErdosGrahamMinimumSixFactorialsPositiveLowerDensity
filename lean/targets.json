@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "a2aaeff3aa61f9b8650b2021f5b9736b84476ec4de8fc92bfe013eba80a2607e",
-      "source": {
-        "revision": "504b7d1b9ab470173a6bc731af7fa2d936820acd",
-        "path": "README.md",
-        "sha256": "bdc928228bd023704fc0b71b0b894b791170f0a1d09dfe6bb42c7c3bdc520d09",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "On products of factorials, p. 341, Products which are squares, and p. 354, opening conjecture following the Six factors subsection and Fact 14 on p. 353.",
-        "prior_credit": "Erdős and Graham gave the six-factor construction, the fixed-cofactor theorem, and the least member. Rafik Zeraoulia strengthened the fixed-cofactor lower bound. Jonathan S. Hartley and Matthew A. Olson, and independently Fedir Yudin, give proofs of positive lower density."
-      },
       "reading": {
         "en": {
           "statement": "Do there exist a real number $\\varepsilon>0$ and a positive integer $N$ such that $D_6(n)>\\varepsilon n$ for every integer $n\\ge N$?",
@@ -36,7 +23,44 @@
           "title": "埃尔德什和格雷厄姆关于恰需六个阶乘的端点有正下密度的猜想",
           "value": "明确的渐近下界检验是否有正比例的端点必须用满六项。固定这些量词后，形式化解答可验证统一的最终下界，形式化否证则可验证每个正系数都在任意大的截点失效。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "0 不可作阶乘指标，1 可作指标且不属于 D₆。截点右端计入。m = 527 可达且所有 m < 527 均不在 D₆。",
+        "correspondence": {
+          "conclusion": "存在 ε > 0 与 N ≥ 1，使所有 n ≥ N 都有 εn < D₆(n)。分母 n 是整个正整数前缀的大小。",
+          "correspondence": "从有序见证取像得到原刊集合，从有限集合按升序得到 Fin j 见证。D₁ = {1} 对 D₆ 无影响，前缀及不等式方向逐字义对齐。",
+          "definitions": "原刊第 338、341–342 页定义阶乘子集乘积、F_k、D_k 及 S(n)。冻结稿第 5、13、31、35 行和 Target.lean 第 6–19 行逐项对照。",
+          "hypotheses": "阶乘自变量为正且互异，末项为最大端点。平方根可取非负整数。F₆ ∖ F₅ 要求六项表示存在并排除每个较短长度。",
+          "reviewer": "site-review-7klgfdL6Zn-PwH6c-lFPzzDl1bJ85yqhYiPUH0h2Z_Y",
+          "scope": "评审 ErGr76 第 354 页首猜想。第 353 页 Fact 14 和固定余因子定理用于核对范围及历史归功。",
+          "source_statement": "ErGr76 印刷页 354 页首原句为 “We are reasonably certain that”，下接 D₆(n) > cn。第 338 页约定 c 为正的常数。Erdős Problems #374 的线性下界例问作同一确认。"
+        },
+        "dependencies": "原刊 ErGr76、固定 Erdős Problems #374 索引、本次冻结稿和 Lean 目标、同版管理投影与 KaTeX 0.19.1。后续证明按提交或版本直接核阅。",
+        "domains": "阶乘指标、因子数、最大端点、截点、平方根均为自然数，指标至少为 1，最少项长度至少为 2。计数与截点在最终不等式中转为实数。",
+        "evidence": {
+          "audit_sha256": "7af5d5ca27f621b66d21efdfead6a0744e9c0ad07be45b24410862cc5dd45763",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d9a8fed002714e16acaada62809cdc34496252ab6c9492e89969184f8093fc82"
+        },
+        "nonvacuity": "按素数指数奇偶核验了 527 的六项见证和所有二至五项的排除。最终命题要求对任意充分大截点成立，后来两项书面引文覆盖完整的正向命题。",
+        "preparer": "site-publication-504b7d1b9ab470173a6bc731af7fa2d936820acd",
+        "reviewer": "site-review-7klgfdL6Zn-PwH6c-lFPzzDl1bJ85yqhYiPUH0h2Z_Y",
+        "source_sha256": "bdc928228bd023704fc0b71b0b894b791170f0a1d09dfe6bb42c7c3bdc520d09",
+        "target_digest": "a2aaeff3aa61f9b8650b2021f5b9736b84476ec4de8fc92bfe013eba80a2607e"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "On products of factorials, p. 341, Products which are squares, and p. 354, opening conjecture following the Six factors subsection and Fact 14 on p. 353.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham gave the six-factor construction, the fixed-cofactor theorem, and the least member. Rafik Zeraoulia strengthened the fixed-cofactor lower bound. Jonathan S. Hartley and Matthew A. Olson, and independently Fedir Yudin, give proofs of positive lower density.",
+        "revision": "504b7d1b9ab470173a6bc731af7fa2d936820acd",
+        "sha256": "bdc928228bd023704fc0b71b0b894b791170f0a1d09dfe6bb42c7c3bdc520d09"
+      },
+      "state": "ready",
+      "target_digest": "a2aaeff3aa61f9b8650b2021f5b9736b84476ec4de8fc92bfe013eba80a2607e"
     }
   }
 }
